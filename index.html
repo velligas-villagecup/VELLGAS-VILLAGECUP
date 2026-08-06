@@ -1,40 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VELLIGAS VILLAGECUP | Official Tournament</title>
-    <!-- Google Fonts for FIFA Style Typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <title>VELLIGAS VILLAGE CUP | Official FIFA Style Website</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-green: #032b18;
-            --accent-gold: #ffd700;
-            --gold-glow: #ffae00;
-            --dark-bg: #090e11;
-            --card-bg: #111a1f;
-            --text-light: #f4f4f4;
+            --primary-dark: #06170e;
+            --primary-green: #0a331c;
+            --accent-gold: #e5b839;
+            --gold-glow: rgba(229, 184, 57, 0.3);
+            --card-bg: #0f2619;
+            --text-light: #f1f5f2;
+            --text-muted: #a0b3a6;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--dark-bg);
+            background-color: var(--primary-dark);
             color: var(--text-light);
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* FIFA Header Navigation */
+        /* FIFA Navigation Bar */
         header {
-            background: rgba(3, 43, 24, 0.95);
+            background: rgba(6, 23, 14, 0.95);
             backdrop-filter: blur(10px);
             border-bottom: 2px solid var(--accent-gold);
-            padding: 15px 5%;
+            padding: 12px 5%;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -48,43 +51,65 @@
             font-size: 2.2rem;
             color: var(--accent-gold);
             letter-spacing: 2px;
-            text-transform: uppercase;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         nav ul {
             display: flex;
             list-style: none;
-            gap: 20px;
+            gap: 15px;
         }
 
         nav a {
             color: var(--text-light);
             text-decoration: none;
-            font-weight: 700;
-            font-size: 0.9rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
             letter-spacing: 1px;
-            transition: color 0.3s;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
         }
 
         nav a:hover {
-            color: var(--accent-gold);
+            background: var(--accent-gold);
+            color: var(--primary-dark);
         }
 
-        /* FIFA Style Hero Section */
+        /* Hero Banner (Home) */
         .hero-section {
-            background: linear-gradient(180deg, var(--primary-green) 0%, var(--dark-bg) 100%);
-            padding: 60px 5% 40px;
+            background: radial-gradient(circle at center, var(--primary-green) 0%, var(--primary-dark) 100%);
+            padding: 60px 20px 40px;
             text-align: center;
             position: relative;
+            border-bottom: 1px solid rgba(229, 184, 57, 0.2);
+        }
+
+        .tournament-badge {
+            display: inline-block;
+            background: rgba(229, 184, 57, 0.15);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
         }
 
         .hero-title {
             font-family: 'Teko', sans-serif;
-            font-size: 4rem;
-            line-height: 0.9;
-            color: #ffffff;
+            font-size: 3.5rem;
+            line-height: 1;
             text-transform: uppercase;
-            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin-bottom: 10px;
         }
 
         .hero-title span {
@@ -92,149 +117,328 @@
             display: block;
         }
 
-        .subtitle {
-            margin-top: 10px;
-            font-size: 1.1rem;
-            color: #a0a0a0;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
         }
 
-        /* Trophy Showcase Card */
+        /* Trophy Showcase Box */
         .trophy-container {
-            margin: 40px auto;
-            max-width: 450px;
-            background: linear-gradient(145deg, #13241b, var(--card-bg));
+            max-width: 380px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #123822, var(--card-bg));
             border: 2px solid var(--accent-gold);
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 0 35px rgba(255, 215, 0, 0.25);
-            text-align: center;
-            position: relative;
-        }
-
-        .trophy-card img {
-            width: 100%;
-            max-width: 280px;
-            height: auto;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8));
-            transition: transform 0.4s ease;
-        }
-
-        .trophy-card:hover img {
-            transform: scale(1.05);
-        }
-
-        .trophy-badge {
-            display: inline-block;
-            background: var(--accent-gold);
-            color: #000;
-            padding: 6px 15px;
-            font-weight: 900;
             border-radius: 20px;
-            font-size: 0.85rem;
+            padding: 25px;
+            box-shadow: 0 0 30px var(--gold-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .trophy-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .trophy-image-wrap {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(229, 184, 57, 0.3);
+        }
+
+        .trophy-image-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .trophy-title-text {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
             margin-top: 15px;
+            letter-spacing: 1px;
             text-transform: uppercase;
         }
 
-        /* Match Scoreboard Widget */
-        .match-center {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
+        /* Common Section Layout */
+        .section-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
         }
 
         .section-header {
-            border-left: 4px solid var(--accent-gold);
-            padding-left: 10px;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(229, 184, 57, 0.2);
+            padding-bottom: 10px;
         }
 
-        .scoreboard {
+        .section-header h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Match Score Cards */
+        .match-card {
             background: var(--card-bg);
-            border-radius: 10px;
+            border: 1px solid rgba(229, 184, 57, 0.2);
+            border-radius: 12px;
             padding: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border: 1px solid #223038;
+            margin-bottom: 15px;
         }
 
-        .team {
+        .team-name {
             font-weight: 700;
-            font-size: 1.2rem;
-            width: 40%;
+            font-size: 1.1rem;
+            width: 35%;
         }
 
-        .team.right {
+        .team-name.right {
             text-align: right;
         }
 
-        .score {
+        .score-box {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 8px 20px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border-radius: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* Points Table */
+        .points-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(229, 184, 57, 0.2);
+        }
+
+        .points-table th, .points-table td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        .points-table th {
             background: var(--primary-green);
             color: var(--accent-gold);
-            padding: 8px 18px;
-            font-size: 1.5rem;
-            font-weight: 900;
-            border-radius: 8px;
-            border: 1px solid var(--accent-gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .points-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .points-table td.team-cell {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        /* News Cards */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(229, 184, 57, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .news-card h3 {
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .news-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
         }
 
         /* Footer */
         footer {
-            border-top: 1px solid #223038;
-            padding: 30px;
+            background: var(--primary-green);
+            border-top: 2px solid var(--accent-gold);
+            padding: 30px 20px;
             text-align: center;
             font-size: 0.85rem;
-            color: #777;
-            margin-top: 50px;
+            color: var(--text-muted);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 5px;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                padding: 4px 8px;
+            }
+
+            .team-name {
+                font-size: 0.9rem;
+            }
+
+            .score-box {
+                font-size: 1rem;
+                padding: 6px 12px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Section -->
+    <!-- Header & Interactive Navigation Menu -->
     <header>
-        <div class="brand-logo">🏆VELLIGAS</div>
+        <a href="#home" class="brand-logo">🌙⭐ VELLIGAS</a>
         <nav>
             <ul>
-                <li><a href="#">HOME</a></li>
-                <li><a href="#">MATCHES</a></li>
-                <li><a href="#">NEWS</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trophy">Trophy</a></li>
+                <li><a href="#matches">Matches</a></li>
+                <li><a href="#standings">Table</a></li>
+                <li><a href="#news">News</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Main Hero Banner -->
-    <section class="hero-section">
-        <h1 class="hero-title">VELLIGAS <span>VILLAGE CUP</span></h1>
-        <p class="subtitle">Official Football Tournament</p>
+    <!-- SECTION 1: HOME (Hero Banner) -->
+    <section class="hero-section" id="home">
+        <div class="tournament-badge">Official Tournament Platform</div>
+        <h1 class="hero-title">VELLI GAS <span>VILLAGE CUP</span></h1>
+        <p class="hero-subtitle">Welcome to the official digital hub of the prestigious VELLIGAS Football Championship.</p>
 
-        <!-- Trophy Showcase Section -->
-        <div class="trophy-container">
-            <div class="trophy-card">
-                <img src="1784890198432.png" "alt oficial Velligas Trophy">
-                <div>div                  <span class="trophy-badge">Official Trophy Unveiled</span>
-                </div>
+        <!-- SECTION 2: TROPHY SHOWCASE -->
+        <div class="trophy-container" id="trophy">
+            <div class="trophy-image-wrap">
+                <!-- আপনার ট্রফির আপলোড করা ছবির নাম বা লিংক নিচে বসান -->
+                <img src="1000098680.png" alt="VELLI GAS Village Cup Trophy">
             </div>
+            <div class="trophy-title-text">Official Winner Trophy</div>
         </div>
     </section>
 
-    <!-- Match Center Section -->
-    <section class="match-center">
-        <h2 class="section-header">Latest Result</h2>
-        <div class="scoreboard">
-            <div class="team">NORTH PARA FC</div>
-            <div class="score">2 - 1</div>
-            <div class="team right">SOUTH PARA FC</div>
+    <!-- SECTION 3: MATCHES & RESULTS -->
+    <section class="section-container" id="matches">
+        <div class="section-header">
+            <h2>⚽ Match Center & Results</h2>
+        </div>
+
+        <div class="match-card">
+            <div class="team-name">NORTH PARA FC</div>
+            <div class="score-box">2 - 1</div>
+            <div class="team-name right">SOUTH PARA FC</div>
+        </div>
+
+        <div class="match-card">
+            <div class="team-name">EAST SIDE STAR</div>
+            <div class="score-box">0 - 0</div>
+            <div class="team-name right">WEST VILLAGE ELEVEN</div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: POINTS TABLE / STANDINGS -->
+    <section class="section-container" id="standings">
+        <div class="section-header">
+            <h2>🏆 Tournament Standings</h2>
+        </div>
+
+        <table class="points-table">
+            <thead>
+                <tr>
+                    <th style="text-align: left;">Team</th>
+                    <th>P</th>
+                    <th>W</th>
+                    <th>D</th>
+                    <th>L</th>
+                    <th>Pts</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="team-cell">North Para FC</td>
+                    <td>3</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>0</td>
+                    <td><strong>7</strong></td>
+                </tr>
+                <tr>
+                    <td class="team-cell">South Para FC</td>
+                    <td>3</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td><strong>4</strong></td>
+                </tr>
+                <tr>
+                    <td class="team-cell">East Side Star</td>
+                    <td>3</td>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>2</td>
+                    <td><strong>3</strong></td>
+                </tr>
+                <tr>
+                    <td class="team-cell">West Village Eleven</td>
+                    <td>3</td>
+                    <td>0</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td><strong>2</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION 5: LATEST NEWS -->
+    <section class="section-container" id="news">
+        <div class="section-header">
+            <h2>📰 Latest Updates</h2>
+        </div>
+
+        <div class="news-grid">
+            <div class="news-card">
+                <h3>🏆 Official Trophy Unveiled!</h3>
+                <p>The iconic VELLI GAS Village Cup trophy featuring the green globe, crescent moon, and golden star has been officially presented to the public.</p>
+            </div>
+            <div class="news-card">
+                <h3>🔥 Grand Final Coming Soon</h3>
+                <p>Preparations are underway for the highly anticipated final match of the season. Stay tuned for match timings.</p>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 VELLIGAS VILLAGECUP. All Rights Reserved.</p>
+        <p>&copy; 2026 VELLI GAS VILLAGE CUP. All Rights Reserved.</p>
     </footer>
 
 </body>
